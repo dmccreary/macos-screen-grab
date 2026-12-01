@@ -104,10 +104,12 @@ cd macos-screen-grab
 
 ### Install Dependencies
 
-The book uses MkDocs with the Material theme:
+The book is built with both MkDocs Material and Zensical (a Rust-based
+successor to MkDocs from the Material team):
 
 ```bash
 pip install mkdocs mkdocs-material
+pip install zensical
 ```
 
 ### Build and Serve Locally
@@ -117,16 +119,16 @@ mkdocs build --strict
 ```
 
 ```bash
-mkdocs serve
+zensical serve
 ```
 
 Open `http://localhost:8000/macos-screen-grab/` in your browser.
 
 ### Deploy to GitHub Pages
 
-```bash
-mkdocs gh-deploy
-```
+The site deploys automatically via GitHub Actions
+(`.github/workflows/docs.yml`) on every push to `main`, building with
+`zensical build --clean`. There is no manual `mkdocs gh-deploy` step.
 
 ### Using the Book
 

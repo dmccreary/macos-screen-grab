@@ -8,17 +8,15 @@ site_description: 'A free, single-purpose macOS menu bar app that copies a dragg
 site_author: 'Dan McCreary'
 site_url: 'https://dmccreary.github.io/macos-screen-grab/'
 
-# Hooks — runs local Python before/after page processing.
-# `plugins/social_override.py` injects og:title, og:description, og:image,
-# og:type, og:url, and twitter:* meta tags on every page using each page's
-# frontmatter `title:` / `description:` / `image:` (falling back to the site-
-# wide values and `img/cover.png`). This is the Cairo-free path to social-
-# media previews — works without `pip install "mkdocs-material[imaging]"`.
-# If the `social` plugin below is ever enabled, the same hook also rewrites
-# its auto-generated `/assets/images/social/...` URLs to point at the
-# declared cover image. Verify the result with `bk-check-social-cover`.
+# MkDocs-only guard: warns when this book is previewed with `mkdocs serve`
+# instead of `zensical serve` (see hooks/mkdocs_serve_warning.py). This book
+# is built and deployed with Zensical, which does not run `hooks:` at all —
+# the social-preview meta tags that used to come from
+# plugins/social_override.py are now emitted by the overrides/main.html
+# theme override instead, so they work identically on both builders. See
+# AGENTS.md / zensical-test's conversion-plan.md for the full migration.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
 
 # Repository
 repo_name: 'GitHub Repo'
@@ -172,6 +170,8 @@ nav:
 # Theme configuration
 theme:
   name: material
+  variant: classic
+  custom_dir: overrides
   # Once a logo is generated, point this at docs/img/logo.png or a mascot pose:
   logo: img/mascot/neutral.png
   favicon: img/favicon.ico
@@ -258,11 +258,6 @@ exclude_docs: |
   **/cover-image-prompt.md
   **/character-sheet.md
   **/TODO.md
-
-# Rebuild on changes during `mkdocs serve`
-watch:
-  - docs
-  - mkdocs.yml
 
 # Extra
 extra:
